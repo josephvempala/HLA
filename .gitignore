@@ -1,0 +1,45 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+.pnp
+.pnp.js
+
+# Build artifacts
+dist/
+build/
+coverage/
+.next/
+out/
+.nuxt/
+.output/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Editor / IDE settings
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# Docker and OS files
+Thumbs.db
+*.log
+docker-compose.override.yml
+.docker/
+
+# Testing
+__pycache__/
+.pytest_cache/
+
