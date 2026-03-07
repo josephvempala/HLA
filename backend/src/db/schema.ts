@@ -12,9 +12,9 @@ export const bookings = pgTable('bookings', {
   eventId: integer('event_id').notNull().references(() => events.id, { onDelete: 'cascade' }),
   userId: varchar('user_id', { length: 255 }).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow(),
-}, (t) => ({
-  unq: unique("booking_unique_idx").on(t.eventId, t.userId)
-}));
+}, (t) => [
+  unique("booking_unique_idx").on(t.eventId, t.userId)
+]);
 
 export const auditLogs = pgTable('audit_logs', {
   id: serial('id').primaryKey(),

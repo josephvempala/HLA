@@ -13,13 +13,13 @@ export class EventService {
     let newBookingId: number | null = null;
 
     try {
-      await db.transaction(async (tx: any) => {
+      await db.transaction(async (tx) => {
         // First check if booking already exists to prevent Postgres throwing unique constraint error during transaction
         const existingBooking = await tx
           .select()
           .from(bookings)
           .where(and(eq(bookings.eventId, eventId), eq(bookings.userId, userId)));
-          
+
         if (existingBooking.length > 0) {
           failureReason = 'User already booked this event';
           throw new Error('ROLLBACK_DUPLICATE');
@@ -42,7 +42,7 @@ export class EventService {
           .insert(bookings)
           .values({ eventId, userId })
           .returning({ id: bookings.id });
-          
+
         newBookingId = bookingResult[0].id;
 
         // Log success
@@ -69,7 +69,7 @@ export class EventService {
         });
         throw new ConflictError(failureReason);
       }
-      
+
       throw e;
     }
   }

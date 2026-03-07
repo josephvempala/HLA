@@ -23,7 +23,7 @@ export class BookingService {
     let targetEventId: number = 0;
 
     try {
-      await db.transaction(async (tx: any) => {
+      await db.transaction(async (tx) => {
         const deleteResult = await tx
           .delete(bookings)
           .where(and(eq(bookings.id, bookingId), eq(bookings.userId, userId)))

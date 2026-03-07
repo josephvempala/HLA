@@ -3,7 +3,7 @@ import { AppError } from '../utils/errors';
 import { logger } from '../utils/logger';
 import { ZodError } from 'zod';
 
-export const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
+export const errorHandler = (err: Error, req: Request, res: Response, next: NextFunction) => {
   if (err instanceof AppError) {
     res.status(err.statusCode).json({ error: err.message });
     return;
