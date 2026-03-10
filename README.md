@@ -65,3 +65,4 @@ The `audit_logs` table stores an immutable log of events. Every time a user hits
 ### Assumptions
 - **Authentication:** In a real app, users would log in via JWT/Sessions. For this prototype, the frontend accepts an arbitrary "User ID" string at the top right, simulating the authenticated user context.
 - **Unique Bookings:** A single user cannot book the same event multiple times. This is enforced by a `UNIQUE(event_id, user_id)` constraint in the database.
+- **Admin Access:** The "Audit Logs" tab in the navigation is only visible when the User ID is set to `admin`. This simulates role-based access control without requiring a real authentication system. The backend route `GET /events/:id/logs` is publicly accessible in this prototype; in a real system it would be protected by an auth middleware that checks for an admin role.

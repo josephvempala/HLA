@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import EventsView from '../views/EventsView.vue'
 import BookingsView from '../views/BookingsView.vue'
+import AdminLogsView from '../views/AdminLogsView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -18,6 +19,11 @@ const router = createRouter({
       path: '/bookings',
       name: 'bookings',
       component: BookingsView
+    },
+    {
+      path: '/admin/logs',
+      name: 'adminLogs',
+      component: AdminLogsView
     }
   ]
 })

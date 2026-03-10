@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { EventController } from '../controllers/EventController';
 import { BookingController } from '../controllers/BookingController';
+import { AuditLogController } from '../controllers/AuditLogController';
 import { validate } from '../middlewares/validate';
 
 const router = Router();
@@ -24,6 +25,7 @@ const cancelBookingSchema = z.object({
 // Event Routes
 router.get('/events', EventController.getAllEvents);
 router.post('/events/:id/book', validate(bookEventSchema), EventController.bookEvent);
+router.get('/events/:id/logs', AuditLogController.getLogsByEvent);
 
 // Booking Routes
 router.get('/bookings', validate(getBookingsSchema), BookingController.getUserBookings);

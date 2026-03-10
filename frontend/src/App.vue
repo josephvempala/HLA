@@ -50,6 +50,18 @@ const route = useRoute()
         >
           My Bookings
         </router-link>
+        <router-link
+          v-if="auth.userId === 'admin'"
+          to="/admin/logs"
+          :class="[
+            'py-2 px-4 font-medium text-sm',
+            route.path === '/admin/logs'
+              ? 'border-b-2 border-red-500 text-red-600'
+              : 'text-gray-500 hover:text-gray-700'
+          ]"
+        >
+          Audit Logs
+        </router-link>
       </div>
 
       <!-- Router View where the views render -->
